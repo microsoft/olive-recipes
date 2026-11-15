@@ -10,3 +10,11 @@ recipes:
     file: Qwen-Qwen3.8-27B_cuda_q4_int8kv_cpu_embed_dflash2_int4.json
     devices: gpu
     eps: CUDAExecutionProvider
+  - name: Qwen3.8-27B_CUDA_INT4_INT8KV_DSpine_INT4_CB8
+    file: Qwen-Qwen3.8-27B_cuda_q4_int8kv_cpu_embed_dspine_int4_cb8.json
+    devices: gpu
+    eps: CUDAExecutionProvider
+  - name: Qwen3.8-27B_CUDA_INT4_INT8KV_DSpine_INT4_CB8_B8
+    file: Qwen-Qwen3.8-27B_cuda_q4_int8kv_cpu_embed_dspine_int4_cb8_b8.json
+    devices: gpu
+    eps: CUDAExecutionProvider

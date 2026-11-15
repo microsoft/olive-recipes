@@ -1,12 +1,15 @@
-# Qwen3.8-27B INT4 with DFlash2 speculative decoding (CUDA)
+# Qwen3.8-27B INT4 speculative decoding recipes (CUDA)
 
-This recipe exports [`Qwen/Qwen3.8-27B`](https://huggingface.co/Qwen/Qwen3.8-27B)
-as an ONNX Runtime GenAI package for the CUDA execution provider. It uses:
+These recipes export [`Qwen/Qwen3.8-27B`](https://huggingface.co/Qwen/Qwen3.8-27B)
+as an ONNX Runtime GenAI package for the CUDA execution provider. They use:
 
 - symmetric INT4 target-model weights with block size 32;
 - CPU token embeddings and a pruned language-model head;
 - paged attention with a 256-token block size and INT8 per-channel KV cache;
-- an INT4 DFlash2 drafter with seven draft tokens; and
+- a block speculative drafter:
+  - `Qwen-Qwen3.8-27B_cuda_q4_int8kv_cpu_embed_dflash2_int4.json`: INT4 DFlash2 drafter (`d=7` draft tokens);
+  - `Qwen-Qwen3.8-27B_cuda_q4_int8kv_cpu_embed_dspine_int4_cb8.json`: INT4 DSpine drafter (`tencent/Qwen3.8-27B-DSpine-b16`) with INT8 block-quantized codebook, exported at full 16-row block capacity (`num_draft_tokens=15`, `state_update_capacity=15`, `max_draft_tokens=7` by default and runtime-configurable up to `15`);
+  - `Qwen-Qwen3.8-27B_cuda_q4_int8kv_cpu_embed_dspine_int4_cb8_b8.json`: INT4 DSpine drafter with INT8 codebook trimmed to an 8-row proposal block (`num_draft_tokens=7`, `state_update_capacity=7`, `max_draft_tokens=7`) for minimal per-round drafter latency; and
 - memory-selected runtime profiles for GPUs with 32 GiB or more of device memory.
 
 The target and drafter use prepacked `MatMulNBits` weights. CUDA graphs, GEMM
@@ -15,14 +18,16 @@ sessions.
 
 ## Setup
 
-Install compatible development builds of Olive and ONNX Runtime GenAI with
-CUDA support. The recipe uses Model Builder runtime-profile and DFlash2
-features that may not be available in the latest stable packages.
+Install compatible development builds of Olive, ONNX Runtime, and ONNX Runtime
+GenAI with CUDA support. These recipes use Model Builder runtime-profile and
+DFlash2 / DSpine block-drafter features that may not be available in the latest
+stable packages.
 
-The target checkpoint is downloaded from Hugging Face. The recipe currently
-sets the DFlash2 checkpoint path to `Qwen3.8-27B-DFlash2`; place that checkpoint
-at the path resolved by Olive, or update `drafter_options.path` to its local or
-Hugging Face location before exporting.
+The target checkpoint is downloaded from Hugging Face. Place the selected
+drafter checkpoint (`Qwen3.8-27B-DFlash2` or
+[`tencent/Qwen3.8-27B-DSpine-b16`](https://huggingface.co/tencent/Qwen3.8-27B-DSpine-b16)
+at `Qwen3.8-27B-DSpine-b16`) at the path resolved by Olive, or update
+`drafter_options.path` to its local directory before exporting.
 
 ## Export
 
@@ -30,11 +35,19 @@ Run from this directory so that the included
 `kv_scales_int8_per_channel.json` file is available to Model Builder:
 
 ```bash
+# DFlash2 (d=7):
 olive run --config Qwen-Qwen3.8-27B_cuda_q4_int8kv_cpu_embed_dflash2_int4.json
+
+# DSpine INT4 + INT8 codebook (b=16 export, runtime tunable max_draft_tokens 1..15):
+olive run --config Qwen-Qwen3.8-27B_cuda_q4_int8kv_cpu_embed_dspine_int4_cb8.json
+
+# DSpine INT4 + INT8 codebook (b=8 export, optimized for d=7):
+olive run --config Qwen-Qwen3.8-27B_cuda_q4_int8kv_cpu_embed_dspine_int4_cb8_b8.json
 ```
 
-The exported package is written under
-`qwen_3.8_27b_int4_int8kv_cpu_embed_dflash2_int4/`. Its maximum configured
+The exported package is written under `qwen_3.8_27b_int4_int8kv_cpu_embed_dflash2_int4/`,
+`qwen_3.8_27b_int4_int8kv_cpu_embed_dspine_int4_cb8/`, or
+`qwen_3.8_27b_int4_int8kv_cpu_embed_dspine_int4_cb8_b8/`. Its maximum configured
 sequence length is 262,144 tokens.
 
 ## Runtime profiles
