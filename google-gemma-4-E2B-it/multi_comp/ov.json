@@ -92,7 +92,10 @@
                 {
                     "surgeon": "ReplaceTensorsWithConstants",
                     "replacements": {
-                        "v_vision_encoder.pooler.Squeeze_2499": 280
+                        "v_vision_encoder.pooler.Squeeze_2499": {
+                            "dtype": "INT64",
+                            "value": 280
+                        }
                     }
                 },
                 {
