@@ -1,0 +1,27 @@
+--extra-index-url=https://pypi.amd.com/olive/1.9.0-11D/simple/
+# AMD model generation
+--extra-index-url=https://pypi.amd.com/simple
+accelerate
+
+# Quark
+amd-quark==0.13
+datasets
+evaluate
+huggingface_hub
+
+nltk
+numpy==2.5.3
+
+# Pin onnx version
+onnx==1.22.0
+onnxruntime
+onnxruntime-genai==0.18.0
+onnxsim==0.4.36
+optimum
+ryzenai-dynamic-dispatch==1.9.0
+
+ryzenai-dynamic-dispatch-bins==1.9.0
+ryzenai-onnx-utils==1.9.0
+sentencepiece
+tabulate
+transformers==5.15.1
