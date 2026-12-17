@@ -17,7 +17,7 @@ diffusers==0.39.0
 dill==0.4.1
 evaluate==0.4.6
 fastapi==0.153.0
-filelock==4.2.4
+filelock==4.3.0
 flatbuffers==25.12.19
 frozenlist==1.8.0
 fsspec==2026.6.0
