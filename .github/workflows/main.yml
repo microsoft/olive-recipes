@@ -22,7 +22,6 @@ on:
 env:
   PYTHON_VERSION: "3.10"
   HF_HOME: ${{ github.workspace }}/.cache/huggingface
-  HUGGING_FACE_HUB_TOKEN: ${{ secrets.HUGGING_FACE_HUB_TOKEN }}
 
 jobs:
   generate-matrix:
