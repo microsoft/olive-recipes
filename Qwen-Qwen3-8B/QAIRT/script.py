@@ -1698,10 +1698,12 @@ def apply_manual_mixed_precision(sim):
     print(mixed_precision_config)
 
     # Customize mixed precision config based on user parameters
+    # let mixed precision go thru
+    '''
     for entry in mixed_precision_config['name_list']:
         if "model_embed_tokens_Gather" in entry['module_name']:
             entry['exceptions']['param_exceptions']['bitwidth'] = embedding_table_bitwidth
-
+    '''
     quantsim_adjuster = ManualQuantsimMixedPrecisionConfig(mixed_precision_config_file = mixed_precision_config)
     quantsim_adjuster.apply_exceptions(sim)
 

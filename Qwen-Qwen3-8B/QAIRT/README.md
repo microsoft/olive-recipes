@@ -4,7 +4,7 @@ This directory demonstrates the optimization of the [Qwen3-8B](https://huggingfa
 
 ## Overview
 
-This workflow utilizes a Qwen3-8B script to perform quantization based on the [Qualcomm-distributed Jupyter notebook](https://qpm.qualcomm.com/#/main/tools/details/Tutorial_for_Qwen3) for Qwen3-8B (v1.0.1.260219) which is available for download via QPM.
+This workflow utilizes a Qwen3-8B script to perform quantization based on the [Qualcomm-distributed Jupyter notebook](https://qpm.qualcomm.com/#/main/tools/details/Tutorial_for_Qwen3) for Qwen3-8B which is available for download via QPM.
 
 After quantization, the QAIRT GenAIBuilder API is utilized to apply additional model transformations, perform conversion, and compile the model for execution on the HTP backend.
 
@@ -16,7 +16,7 @@ Finally, a prepared QAIRT DLC is encapsulated in an ONNX protobuf and exported t
 * Ubuntu 22.04
 * Python 3.12.0
 * qairt-dev 0.11.0
-* QAIRT 2.48.40 / 2.50.40
+* QAIRT 2.48.40
 
 **Validated target configuration:**
 * HTP backend on SC8480XP
@@ -47,6 +47,9 @@ qairt-vm fetch -v <version>
 # By default, /opt/qcom/aistack/qairt/<version>
 # Note: No further QAIRT SDK installation steps are required when using qairt-dev
 export QAIRT_SDK_ROOT=/path/to/qairt/sdk
+
+# Optional: add your env's lib to the library path
+export LD_LIBRARY_PATH=/path/to/your/env/lib:$LD_LIBRARY_PATH
 ```
 
 4. Install model-specific requirements
@@ -73,12 +76,6 @@ For QAIRT==2.48.40
 ```bash
 pip install onnxruntime-genai==0.15.2
 pip install onnxruntime-qnn==2.4.0
-```
-
-For QAIRT==2.50.40
-```bash
-pip install onnxruntime-genai==0.15.2
-pip install onnxruntime-qnn==2.6.0
 ```
 
 Please see the following script in the onnxruntime-genai repository for [an example of how to run this model directory](https://github.com/microsoft/onnxruntime-genai/blob/main/examples/python/model-qa.py).
