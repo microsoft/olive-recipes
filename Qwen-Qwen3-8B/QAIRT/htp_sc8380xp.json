@@ -17,7 +17,7 @@
 			"sequence_lengths": [128, 1],
             "native_kv": false,
 			"num_splits": 5,
-            "context_lengths": [512, 1024, 2048, 3072, 4096, 16384]
+            "context_lengths": [512, 1024, 2048, 3072, 4096, 8192, 16384]
         },
         "qe": {
             "type": "QairtEncapsulation",

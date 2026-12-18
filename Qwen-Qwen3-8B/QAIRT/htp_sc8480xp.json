@@ -15,7 +15,8 @@
 	        "extended_udma": true,
 	        "sequence_lengths": [ 1, 128 ],
             "native_kv": false,
-            "context_lengths": [ 512, 1024, 2048, 3072, 4096, 16384 ]
+            "splits" : 5,
+            "context_lengths": [ 512, 1024, 2048, 3072, 4096, 6656, 8960, 11008, 15616 ]
         },
         "qe": {
             "type": "QairtEncapsulation",
